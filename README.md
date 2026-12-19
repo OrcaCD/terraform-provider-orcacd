@@ -56,7 +56,9 @@ The checked-in HTTP client is generated from the OrcaCD OpenAPI export in [OrcaC
 
 ## Releasing
 
-Release Please uses Conventional Commits such as `feat:` and `fix:` on `main` to propose a version and update [CHANGELOG.md](CHANGELOG.md) in a release pull request. The prepare workflow uses the OrcaCD GitHub App so the release PR can run CI. Install the App for this repository with write access to contents and pull requests. In the repository's `release` environment, set `APP_ID` to the App's Client ID and set `APP_PRIVATE_KEY` to its PEM private key.
+Release Please uses Conventional Commits such as `feat:` and `fix:` on `main` to propose a version and update [CHANGELOG.md](CHANGELOG.md) in a release pull request. The prepare workflow uses the OrcaCD GitHub App so the release PR can run CI. Install the App for this repository with write access to contents and pull requests. Set the `APP_ID` secret in the repository's `release` environment to the App's client ID.
+
+The workflows authenticate via GitHub Actions OIDC. Configure two [workload federation policies](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app) on the App for this repository. Restrict both to the `main` branch and the `release` environment. Allow only `push` for `.github/workflows/prepare-release.yml` and only `pull_request` for `.github/workflows/tag-release.yml`.
 
 Review the changelog in the release PR. Merging the PR uses the same GitHub App to push the proposed version tag, such as `v0.1.0`, at the merge commit. The release workflow clears the PR's pending label after publishing the signed release so Release Please can propose the next version.
 
